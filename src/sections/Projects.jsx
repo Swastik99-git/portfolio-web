@@ -17,7 +17,7 @@ const projects = [
     github: "https://github.com/Swastik99-git/cinesearch",
   },
   {
-    title: "E-Commerce Platform",
+    title: "E-Commerce Platformv2",
     description:
       "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
     image: "/projects/project2.png",
