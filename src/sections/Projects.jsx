@@ -3,13 +3,18 @@ import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 
 const projects = [
   {
-    title: "Fintech Dashboard",
+    title: "CineSearch – Movie Discovery Platform",
+
     description:
-      "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
-    image: "/projects/project1.png",
-    tags: ["React", "Typescript", "NodeJS"],
-    link: "#",
-    github: "#",
+      "Developed a feature-rich movie discovery platform with TMDB API integration, dynamic routing, custom React hooks, trailer support, cast information, movie recommendations, and a fully responsive cinematic user interface.",
+
+    image: "/projects/search-results.png",
+
+    tags: ["React", "Vite", "Tailwind CSS", "TMDB API", "React Router"],
+
+    link: "https://cinesearch-mu.vercel.app/",
+
+    github: "https://github.com/Swastik99-git/cinesearch",
   },
   {
     title: "E-Commerce Platform",
