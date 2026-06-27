@@ -9,21 +9,19 @@ const projects = [
       "Developed a feature-rich movie discovery platform with TMDB API integration, dynamic routing, custom React hooks, trailer support, cast information, movie recommendations, and a fully responsive cinematic user interface.",
 
     image: "/projects/search-results.png",
-
     tags: ["React", "Vite", "Tailwind CSS", "TMDB API", "React Router"],
-
     link: "https://cinesearch-mu.vercel.app/",
-
     github: "https://github.com/Swastik99-git/cinesearch",
   },
   {
-    title: "E-Commerce Platformv2",
+    title: "Full Stack Chat Application",
     description:
-      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
-    link: "#",
-    github: "#",
+      "A modern real-time chat application built with the MERN Stack, Socket.IO, JWT Authentication, and Cloudinary. Features include secure authentication, instant messaging, online user status, image sharing, profile management, and a fully responsive dark/light themed interface.",
+    image: "/projects/chat.png",
+    tags: [ "React.js", "Node.js", "Express.js","MongoDB","Socket.IO","JWT","Cloudinary","Tailwind CSS",
+    ],
+    link: "https://fullstack-chat-app-3-vm02.onrender.com",
+    github: "https://github.com/Swastik99-git/fullstack-chat-app",
   },
   {
     title: "AI Writing Assistant",
