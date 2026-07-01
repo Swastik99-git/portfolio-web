@@ -1,11 +1,18 @@
 const experiences = [
   {
     period: "2026 — Present",
-    role: "Learning & Building Full Stack Apps",
+    role: "Full Stack Developer",
     company: "Self-Driven",
     description:
-      "Continuously building web applications and improving backend, JavaScript, and system design skills while preparing for developer roles.",
-    technologies: ["JavaScript", "React", "Node.js", "Git"],
+      "Building modern full-stack applications using React, Supabase, and Node.js while continuously improving backend development, authentication, database design, API integration, and deployment skills.",
+    technologies: [
+      "React",
+      "JavaScript",
+      "Supabase",
+      "Node.js",
+      "Git",
+      "Tailwind CSS",
+    ],
     current: true,
   },
   {
@@ -13,26 +20,44 @@ const experiences = [
     role: "MERN Stack Intern",
     company: "Parnasoft Technology Pvt. Ltd.",
     description:
-      "Worked on full-stack web applications using MongoDB, Express, React, and Node.js. Built a Society Feedback System and a React-based Netflix clone, focusing on API integration, authentication, and responsive UI.",
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
-    current: true,
-  },
-  {
-    period: "2025",
-    role: "Full Stack Project – Find Your Place",
-    company: "Personal Project",
-    description:
-      "Developed a MERN-based location discovery web app with REST APIs, database integration, and dynamic UI. Implemented search, filtering, and responsive layout.",
-    technologies: ["React", "Node.js", "MongoDB", "REST API"],
+      "Developed full-stack web applications using the MERN stack. Built a Society Feedback System and a Netflix-inspired React application, implementing REST APIs, authentication, responsive UI, and database integration.",
+    technologies: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "REST API",
+    ],
     current: false,
   },
   {
-    period: "2025",
-    role: "Frontend Project – World Atlas",
+    period: "2026",
+    role: "Full Stack Project – FindYourPlace",
     company: "Personal Project",
     description:
-      "Built a React application that fetches and displays country data from external APIs with routing, search, and detailed country views.",
-    technologies: ["React", "JavaScript", "API", "CSS"],
+      "Built a modern travel discovery platform with React and Supabase where users can create accounts, explore destinations, save favourite places, and securely manage travel memories using authentication and a PostgreSQL database.",
+    technologies: [
+      "React",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "JavaScript",
+    ],
+    current: false,
+  },
+  {
+    period: "2026",
+    role: "Frontend Project – CineSearch",
+    company: "Personal Project",
+    description:
+      "Created a responsive movie discovery application using the TMDB API with search, trending movies, detailed information pages, and a clean modern interface focused on performance and user experience.",
+    technologies: [
+      "React",
+      "TMDB API",
+      "JavaScript",
+      "Tailwind CSS",
+      "Vite",
+    ],
     current: false,
   },
 ];

@@ -19,8 +19,8 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Bhubaneswar, Odisha",
-    href: "https://maps.app.goo.gl/55ix1GE4B5UfxpdC7",
+    value: "Ahmedabad, India",
+    href: "https://maps.app.goo.gl/azuXk3hEkVh2nAhH6",
   },
 ];
 

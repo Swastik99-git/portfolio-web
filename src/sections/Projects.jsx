@@ -3,6 +3,41 @@ import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 
 const projects = [
   {
+    title: "FindYourPlace",
+    description:
+      "A modern full-stack travel discovery platform where users can explore destinations, create accounts, save favourite places, share hidden gems, and manage travel memories with secure authentication powered by Supabase.",
+    image: "/projects/auth.png",
+    tags: [
+      "React",
+      "Supabase",
+      "JavaScript",
+      "Tailwind CSS",
+      "React Router",
+      "Vite",
+    ],
+    link: " https://place-explorerr.vercel.app/",
+    github: "https://github.com/Swastik99-git/place-explorerr",
+  },
+
+  {
+    title: "Full Stack Chat Application",
+    description:
+      "A modern real-time chat application built with the MERN Stack, Socket.IO, JWT Authentication, and Cloudinary. Features include secure authentication, instant messaging, online user status, image sharing, profile management, and a fully responsive dark/light themed interface.",
+    image: "/projects/chat.png",
+    tags: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.IO",
+      "JWT",
+      "Cloudinary",
+      "Tailwind CSS",
+    ],
+    link: "https://fullstack-chat-app-3-vm02.onrender.com",
+    github: "https://github.com/Swastik99-git/fullstack-chat-app",
+  },
+  {
     title: "CineSearch – Movie Discovery Platform",
 
     description:
@@ -13,33 +48,23 @@ const projects = [
     link: "https://cinesearch-mu.vercel.app/",
     github: "https://github.com/Swastik99-git/cinesearch",
   },
+
   {
-    title: "Full Stack Chat Application",
+    title: "Marvel Verse",
     description:
-      "A modern real-time chat application built with the MERN Stack, Socket.IO, JWT Authentication, and Cloudinary. Features include secure authentication, instant messaging, online user status, image sharing, profile management, and a fully responsive dark/light themed interface.",
-    image: "/projects/chat.png",
-    tags: [ "React.js", "Node.js", "Express.js","MongoDB","Socket.IO","JWT","Cloudinary","Tailwind CSS",
+      "An interactive Marvel Universe platform where users can explore heroes and villains, discover powers, origins, abilities, and detailed character information through a modern, responsive interface with smooth animations.",
+    image: "/projects/marvel.png",
+    tags: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "GSAP",
+      "Supabase",
     ],
-    link: "https://fullstack-chat-app-3-vm02.onrender.com",
-    github: "https://github.com/Swastik99-git/fullstack-chat-app",
-  },
-  {
-    title: "AI Writing Assistant",
-    description:
-      "An intelligent writing tool powered by GPT-4, helping users create better content faster.",
-    image: "/projects/project3.png",
-    tags: ["React", "OpenAI", "Python", "FastAPI"],
-    link: "#",
-    github: "#",
-  },
-  {
-    title: "Project Management Tool",
-    description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
-    link: "#",
-    github: "#",
+    link: "https://marvel-verse-orpin.vercel.app/",
+    github: "https://github.com/Swastik99-git/marvel-verse",
   },
 ];
 

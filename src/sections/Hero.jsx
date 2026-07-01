@@ -18,6 +18,7 @@ const skills = [
   "Node.js",
   "Express",
   "MongoDB",
+  "Supabase",
   "Git",
   "REST APIs",
   "Oracle SQL",
@@ -163,7 +164,7 @@ const Hero = () => {
 
                 {/* Stats Badge */}
                 <div className="absolute -top-4 -left-4 rounded-xl px-4 py-3 animate-float animation-delay-500 glass">
-                  <div className="text-medium font-bold text-primary">MERN</div>
+                  <div className="text-medium font-bold text-primary">Full</div>
                   <div className="text-xs text-white/80 font-semibold">
                     Stack Developer.
                   </div>

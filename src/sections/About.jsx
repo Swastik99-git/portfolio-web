@@ -1,29 +1,29 @@
-import { Code2, Lightbulb, Rocket, Server, Users } from "lucide-react";
+import { Code2, Database, ShieldCheck, Rocket } from "lucide-react";
 
 const highlights = [
   {
     icon: Code2,
-    title: "Full-Stack MERN",
+    title: "React & Frontend",
     description:
-      "Building end-to-end apps with React, Node, Express & MongoDB.",
+      "Building fast, responsive, and modern user interfaces using React, JavaScript, Tailwind CSS, and Vite.",
+  },
+  {
+    icon: Database,
+    title: "Backend & Database",
+    description:
+      "Developing scalable backend solutions with Node.js, Express.js, Supabase, and PostgreSQL.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Authentication & APIs",
+    description:
+      "Implementing secure authentication, REST APIs, Supabase Auth, and database integration for real-world applications.",
   },
   {
     icon: Rocket,
-    title: "Real Project Experience",
+    title: "Modern Development",
     description:
-      "Hands-on work through internship and portfolio applications that solve real problems.",
-  },
-  {
-    icon: Server,
-    title: "API & Backend Logic",
-    description:
-      "Designing REST APIs, auth flow, and database integration using Node.js and MongoDB.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Skill Development",
-    description:
-      "Staying ahead with the latest technologies and best practices.",
+      "Creating production-ready projects using Git, responsive design, clean architecture, and deployment best practices.",
   },
 ];
 
@@ -41,54 +41,58 @@ export const About = () => {
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
-              Full-stack web developer,
+              Building modern
               <span className="font-serif italic font-normal text-white">
                 {" "}
-                 building real-world MERN applications.
+                full-stack web applications.
               </span>
             </h2>
 
             <div className="space-y-4 text-muted-foreground animate-fade-in animation-delay-200">
               <p>
-               I’m a full-stack web developer focused on building practical, user-friendly MERN applications. I enjoy turning ideas into real products and continuously improving my backend, frontend, and problem-solving skills.
+                I'm a Full-Stack Developer passionate about building modern,
+                scalable, and user-friendly web applications. I enjoy turning
+                ideas into real products using React, JavaScript, Node.js, and
+                Supabase.
               </p>
 
               <p>
-                I have hands-on experience with React.js, Node.js, Express, and
-                MongoDB through academic and personal projects, along with
-                internship experience where I worked on real-world features and
-                improved my understanding of backend logic, APIs, and frontend
-                performance.
+                Through my internship and personal projects, I've gained
+                hands-on experience in authentication, REST APIs, database
+                design, responsive UI development, and full-stack application
+                architecture.
               </p>
 
               <p>
-                Currently, I’m focused on strengthening my problem-solving
-                skills, learning scalable backend architecture, and building
-                portfolio-ready projects that solve real problems while
-                continuously improving my JavaScript and full-stack development
-                skills.
+                I'm continuously improving my problem-solving skills, learning
+                modern backend technologies, and building production-ready
+                applications that deliver real value and a great user
+                experience.
               </p>
             </div>
 
             <div className="glass rounded-2xl p-6 glow-border animate-fade-in animation-delay-300">
               <p className="text-lg font-medium italic text-foreground">
-                “I build clean, practical web apps that solve real problems and help me grow as a developer.”
+                "I enjoy transforming ideas into scalable, high-performance web
+                applications with clean code and intuitive user experiences."
               </p>
             </div>
           </div>
 
-          {/* Right Column - Hilights */}
+          {/* Right Column */}
           <div className="grid sm:grid-cols-2 gap-6">
             {highlights.map((item, idx) => (
               <div
                 key={idx}
-                className="glass p-6 rounded-2xl animate-fade-in"
+                className="glass p-6 rounded-2xl animate-fade-in hover:border-primary/40 transition-all duration-300"
                 style={{ animationDelay: `${(idx + 1) * 100}ms` }}
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20 transition-colors">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
+
                 <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+
                 <p className="text-sm text-muted-foreground">
                   {item.description}
                 </p>
