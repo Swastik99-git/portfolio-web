@@ -104,8 +104,9 @@ const Hero = () => {
                 Let's Talk
                 <ArrowRight className="w-5 h-5" />
               </Button>
+              {/* Update your resume here ............ */}
               <a
-                href="/resume.pdf"
+                href="/Swastik_Biswal_Res.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 download
