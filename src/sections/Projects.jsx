@@ -50,6 +50,22 @@ const projects = [
   },
 
   {
+  title: "Village Cricket",
+  description:
+    "A modern cricket management platform designed for village cricket teams, where users can manage players, teams, matches, and track cricket-related activities through a clean and responsive interface.",
+  image: "/projects/cric.png",
+  tags: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "Supabase",
+  ],
+  link: "https://village-cricket-pink.vercel.app/",
+  github: "https://github.com/Swastik99-git/village-cricket",
+},
+
+  {
     title: "Marvel Verse",
     description:
       "An interactive Marvel Universe platform where users can explore heroes and villains, discover powers, origins, abilities, and detailed character information through a modern, responsive interface with smooth animations.",

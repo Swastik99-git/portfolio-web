@@ -106,7 +106,7 @@ const Hero = () => {
               </Button>
               {/* Update your resume here ............ */}
               <a
-                href="/Swastik_Biswal_Res.pdf"
+                href="/Swastik_Biswal_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 download
