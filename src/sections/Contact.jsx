@@ -1,241 +1,208 @@
-import { CheckCircle, Mail, MapPin, Phone, Send } from "lucide-react";
-import { Button } from "@/components/Button";
+import { AlertCircle, CheckCircle, Download, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import { Button } from "@/components/Button";
+import { SectionHeader } from "@/components/SectionHeader";
+import { SocialIcon } from "@/components/SocialIcon";
+import { profile, socials } from "@/data/profile";
 
 const contactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "swastikbiswal.work@gmail.com",
-    href: "mailto:swastikbiswal.work@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 (760) 906-5467",
-    href: "tel:+917609065467",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Ahmedabad, India",
-    href: "https://maps.app.goo.gl/azuXk3hEkVh2nAhH6",
-  },
+  { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { icon: Phone, label: "Phone", value: profile.phone.display, href: profile.phone.href },
+  { icon: MapPin, label: "Location", value: profile.location, href: profile.mapUrl, external: true },
 ];
 
+const inputClass =
+  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-foreground placeholder:text-muted-foreground/70 outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary";
+
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isLoading, setIsLoading] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState({
-    type: null, // 'success' or 'error'
-    message: "",
-  });
+  const [submitStatus, setSubmitStatus] = useState({ type: null, message: "" });
+
+  const update = (field) => (e) => setFormData((prev) => ({ ...prev, [field]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setIsLoading(true);
     setSubmitStatus({ type: null, message: "" });
+
     try {
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
       if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          "EmailJS configuration is missing. Please check your environment variables.",
-        );
+        throw new Error("Email service is not configured.");
       }
 
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        publicKey,
-      );
+      // Loaded on demand so the EmailJS SDK isn't part of the initial page load.
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.send(serviceId, templateId, formData, publicKey);
 
-      setSubmitStatus({
-        type: "success",
-        message: "Message sent successfully! I'll get back to you soon.",
-      });
+      setSubmitStatus({ type: "success", message: "Message sent! I'll get back to you soon." });
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      console.error("EmailJS error:", error);
+      console.error("EmailJS error:", err);
       setSubmitStatus({
         type: "error",
-        message:
-          error.text || "Failed to send message. Please try again later.",
+        message: `Couldn't send the message. Please email me directly at ${profile.email}.`,
       });
     } finally {
       setIsLoading(false);
     }
   };
+
   return (
-    <section id="contact" className="py-32 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32" aria-labelledby="contact-title">
+      <div className="absolute inset-0" aria-hidden="true">
+        <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 h-64 w-64 rounded-full bg-highlight/5 blur-3xl" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Get In Touch
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Let's build{" "}
-            <span className="font-serif italic font-normal text-white">
-              something great.
-            </span>
-          </h2>
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
-           Interested in hiring a developer? Send me a message and let’s discuss how I can contribute to your team.
-          </p>
-        </div>
+      <div className="container relative z-10 mx-auto px-6">
+        <SectionHeader id="contact-title" eyebrow="Get in touch" title="Hiring a junior" accent="full-stack developer?">
+          I&apos;m open to full-time junior / associate developer roles (MERN, React or Node.js), on-site
+          in Ahmedabad, hybrid or remote. Send a message and I&apos;ll get back to you soon.
+        </SectionHeader>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          <div className="glass p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
-            <form className="space-y-6" onSubmit={handleSubmit}>
+        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-12">
+          <div data-reveal className="glass rounded-3xl border border-primary/30 p-6 sm:p-8">
+            <form className="space-y-5" onSubmit={handleSubmit} noValidate={false}>
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium">
                   Name
                 </label>
                 <input
-                  id="name"
+                  id="contact-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   required
-                  placeholder="Your name..."
+                  maxLength={100}
+                  placeholder="Your name"
                   value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  onChange={update("name")}
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="email"
-                  type="email"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium">
                   Email
                 </label>
                 <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
                   required
-                  placeholder="your@email.com"
+                  placeholder="you@company.com"
                   value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  onChange={update("email")}
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   rows={5}
                   required
+                  maxLength={4000}
+                  placeholder="Tell me about the role or project"
                   value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  placeholder="Your message..."
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
+                  onChange={update("message")}
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
-              <Button
-                className="w-full"
-                type="submit"
-                size="lg"
-                disabled={isLoading}
-              >
+              <Button className="w-full" type="submit" size="lg" disabled={isLoading}>
                 {isLoading ? (
-                  <>Sending...</>
+                  "Sending…"
                 ) : (
                   <>
-                    Send Message
-                    <Send className="w-5 h-5" />
+                    Send message
+                    <Send className="h-5 w-5" aria-hidden="true" />
                   </>
                 )}
               </Button>
 
-              {submitStatus.type && (
-                <div
-                  className={`flex items-center gap-3
-                     p-4 rounded-xl ${
-                       submitStatus.type === "success"
-                         ? "bg-green-500/10 border border-green-500/20 text-green-400"
-                         : "bg-red-500/10 border border-red-500/20 text-red-400"
-                     }`}
-                >
-                  {submitStatus.type === "success" ? (
-                    <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                  ) : (
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                  )}
-                  <p className="text-sm">{submitStatus.message}</p>
-                </div>
-              )}
+              <div aria-live="polite">
+                {submitStatus.type && (
+                  <div
+                    className={`flex items-center gap-3 rounded-xl p-4 ${
+                      submitStatus.type === "success"
+                        ? "border border-green-500/20 bg-green-500/10 text-green-400"
+                        : "border border-red-500/20 bg-red-500/10 text-red-400"
+                    }`}
+                  >
+                    {submitStatus.type === "success" ? (
+                      <CheckCircle className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
+                    ) : (
+                      <AlertCircle className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
+                    )}
+                    <p className="text-sm">{submitStatus.message}</p>
+                  </div>
+                )}
+              </div>
             </form>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-6 animate-fade-in animation-delay-400">
-            <div className="glass rounded-3xl p-8">
-              <h3 className="text-xl font-semibold mb-6">
-                Contact Information
-              </h3>
-              <div className="space-y-4">
-                {contactInfo.map((item, i) => (
+          <div data-reveal className="space-y-6">
+            <div className="glass rounded-3xl p-6 sm:p-8">
+              <h3 className="mb-5 text-xl font-semibold">Contact information</h3>
+              <ul className="space-y-2">
+                {contactInfo.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-surface"
+                    >
+                      <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                        <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm text-muted-foreground">{item.label}</span>
+                        <span className="block break-words font-medium">{item.value}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-5">
+                {socials.map((s) => (
                   <a
-                    key={i}
-                    href={item.href}
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
+                    key={s.id}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.label} (opens in a new tab)`}
+                    className="glass rounded-full p-2.5 transition-all hover:bg-primary/10 hover:text-primary"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <item.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <div className="text-sm text-muted-foreground">
-                        {item.label}
-                      </div>
-                      <div className="font-medium">{item.value}</div>
-                    </div>
+                    <SocialIcon id={s.id} />
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                <span className="font-medium">Currently Available</span>
+            <div className="glass rounded-3xl border border-primary/30 p-6 sm:p-8">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="h-3 w-3 animate-pulse rounded-full bg-green-500" aria-hidden="true" />
+                <span className="font-medium">Open to opportunities</span>
               </div>
-              <p className="text-muted-foreground text-sm">
-                I’m currently seeking entry-level developer opportunities where I can contribute to real projects, grow my skills, and build impactful web applications. Let’s connect if you’re hiring.
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+                Looking for my first full-time developer role, where I can ship real features, learn
+                from a strong team and grow into AI-enabled full-stack work.
               </p>
+              <Button href={profile.resume} variant="ghost" size="sm" target="_blank" rel="noopener noreferrer">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download résumé
+              </Button>
             </div>
           </div>
         </div>

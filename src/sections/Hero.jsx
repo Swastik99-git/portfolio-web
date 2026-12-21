@@ -1,211 +1,170 @@
 import { Button } from "@/components/Button";
-import {
-  ArrowRight,
-  ChevronDown,
-  Download,
-  Github,
-  Linkedin,
-  Twitter,
-} from "lucide-react";
-import AnimatedBorderButton from "../components/AnimatedBorderButton";
+import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import { SocialIcon } from "@/components/SocialIcon";
+import { profile, socials } from "@/data/profile";
+import { marqueeSkills } from "@/data/skills";
+import { ArrowRight, ChevronDown, Download, MapPin } from "lucide-react";
 
-const skills = [
-  "React",
-  "Next.js",
-  "JavaScript",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "Supabase",
-  "Git",
-  "REST APIs",
-  "Oracle SQL",
-  "React Query",
-  "Redux",
-  "Agile Methodologies",
-  "Problem Solving",
-  "Communication",
-];
+// Fixed once at load, so positions don't jump when React re-renders.
+const dots = Array.from({ length: 18 }, (_, i) => ({
+  top: `${(i * 53 + 11) % 100}%`,
+  left: `${(i * 37 + 7) % 100}%`,
+  duration: `${16 + ((i * 7) % 18)}s`,
+  delay: `${(i * 0.7) % 5}s`,
+}));
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden ">
-      {/* Background  */}
-      <div className="absolute inset-0">
+    <section
+      id="top"
+      className="relative flex min-h-screen items-center overflow-hidden"
+      aria-labelledby="hero-title"
+    >
+      <div className="absolute inset-0" aria-hidden="true">
         <img
-          src="/hero-bg.jpg"
-          alt="Hero background"
-          className="w-full h-full object-cover opacity-40"
+          src="/hero-bg.webp"
+          alt=""
+          width="1600"
+          height="900"
+          fetchPriority="low"
+          className="h-full w-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
       </div>
 
-      {/* Green Dots  */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, index) => (
-          <div
-            key={index}
-            className="absolute w-1.5 h-1.5 rounded-full opacity-60"
-            style={{
-              backgroundColor: "#20B2A6",
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animation: `slow-drift ${15 + Math.random() * 20}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 5}s`,
-            }}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {dots.map((d, i) => (
+          <span
+            key={i}
+            className="drift-dot absolute h-1.5 w-1.5 rounded-full bg-primary opacity-50"
+            style={{ top: d.top, left: d.left, animationDuration: d.duration, animationDelay: d.delay }}
           />
         ))}
       </div>
 
-      {/* Content  */}
-      <div className="container mx-auto px-6 pt-32 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left column- Text .. */}
-          <div className="space-y-8">
+      <div className="container relative z-10 mx-auto px-6 pb-28 pt-32 md:pt-36">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="space-y-7">
             <div className="animate-fade-in">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
-                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Full-Stack Web Developer . MERN Stack
+              <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-primary sm:text-sm">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
+                {profile.title}
               </span>
             </div>
 
-            {/* Headline */}
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-6xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Turning ideas into
-                <br />
-                <span className="text-primary glow-text">web applications</span>
-                <br />
-                <span className="font-serif italic font-normal text-white">
-                  with modern JavaScript.
-                </span>
-              </h1>
+            <h1
+              id="hero-title"
+              className="animate-fade-in animation-delay-100 text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl"
+            >
+              I build full-stack apps
+              <br />
+              <span className="glow-text text-primary">with React &amp; Node.js,</span>
+              <br />
+              <span className="font-serif font-normal italic text-foreground/95">
+                now with AI inside.
+              </span>
+            </h1>
 
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-400">
-                Hi, I'm Swastik Biswal — a full-stack web developer experienced
-                with the MERN stack and modern JavaScript tools. I build
-                practical web applications and am always ready to learn and work
-                with new technologies to solve real-world problems.
-              </p>
-            </div>
+            <p className="animate-fade-in animation-delay-200 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+              Hi, I&apos;m <strong className="font-semibold text-foreground">Swastik Biswal</strong>, an
+              MCA graduate (2025) and MERN developer. I&apos;ve shipped a real-time chat app and a cricket
+              management platform for a local club, and I&apos;m now building LLM-powered tools: a
+              streaming AI assistant and an AI email-triage dashboard with its own eval set.
+            </p>
 
-            {/* CTA Buttons  */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-              <Button
-                size="lg"
-                onClick={() =>
-                  document
-                    .getElementById("contact")
-                    .scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Let's Talk
-                <ArrowRight className="w-5 h-5" />
+            <div className="animate-fade-in animation-delay-300 flex flex-wrap gap-4">
+              <Button size="lg" href="#projects">
+                View my work
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Button>
-              {/* Update your resume here ............ */}
-              <a
-                href="/Swastik_Biswal_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                download
-              >
-                <AnimatedBorderButton>
-                  <Download className="w-5 h-5" />
-                  Download CV
-                </AnimatedBorderButton>
-              </a>
+              <AnimatedBorderButton href={profile.resume} target="_blank" rel="noopener noreferrer">
+                <Download className="h-5 w-5" aria-hidden="true" />
+                Download CV
+              </AnimatedBorderButton>
             </div>
 
-            {/* Social links */}
-            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-              <span className="text-sm text-muted-foreground">Follow me: </span>
-              {[
-                { icon: Github, href: "https://github.com/Swastik99-git" },
-                {
-                  icon: Linkedin,
-                  href: "https://www.linkedin.com/in/swastik-biswal-b691592a6",
-                },
-                { icon: Twitter, href: "https://x.com/Swastik_90" },
-              ].map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.href}
-                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
-                >
-                  {<social.icon className="w-5 h-5" />}
-                </a>
-              ))}
+            <div className="animate-fade-in animation-delay-400 flex flex-wrap items-center gap-4">
+              <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                {profile.location}
+              </span>
+              <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
+              <ul className="flex items-center gap-2">
+                {socials.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${s.label} (opens in a new tab)`}
+                      className="glass block rounded-full p-2.5 transition-all duration-300 hover:bg-primary/10 hover:text-primary"
+                    >
+                      <SocialIcon id={s.id} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          {/* Right column - Image  */}
-          <div className="relative animate-fade-in animation-delay-300">
-            {/* Profile Photo */}
-            <div className="w-full max-w-md mx-auto">
-              {/* Glowing Border effect */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 via-transparent to-primary/10 blur-2xl animate-pulse" />
-              <div className="relative glass rounded-3xl p-2 glow-border">
-                <img
-                  src="/profile_swastik.jpeg"
-                  alt="Swastik Biswal"
-                  className="w-full aspect-[4/5] object-cover rounded-2xl"
-                />
+          <div className="animate-fade-in animation-delay-300 relative mx-auto w-full max-w-sm lg:max-w-md">
+            <div
+              className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 via-transparent to-primary/10 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="glass glow-border relative rounded-3xl p-2">
+              <img
+                src="/profile.webp"
+                alt="Portrait of Swastik Biswal"
+                width="720"
+                height="720"
+                fetchPriority="high"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+              />
 
-                {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-semibold text-white/80">
-                      Available for work
-                    </span>
-                  </div>
+              <div className="glass-strong animate-float absolute -bottom-4 -right-2 rounded-xl px-4 py-3 sm:-right-4">
+                <div className="flex items-center gap-3">
+                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-green-500" aria-hidden="true" />
+                  <span className="text-sm font-semibold text-foreground/90">Open to full-time roles</span>
                 </div>
+              </div>
 
-                {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 rounded-xl px-4 py-3 animate-float animation-delay-500 glass">
-                  <div className="text-medium font-bold text-primary">Full</div>
-                  <div className="text-xs text-white/80 font-semibold">
-                    Stack Developer.
-                  </div>
-                </div>
+              <div className="glass-strong animate-float animation-delay-500 absolute -left-2 -top-4 rounded-xl px-4 py-3 sm:-left-4">
+                <div className="text-xl font-bold text-primary">8</div>
+                <div className="text-xs font-semibold text-foreground/80">live project demos</div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Skills Section  */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
-          <p className="text-sm font-semibold text-muted-foreground mb-6 text-center">
-            Technologies I Work With
+        <div className="animate-fade-in animation-delay-600 mt-20">
+          <p className="mb-6 text-center text-sm font-semibold text-muted-foreground">
+            Technologies I work with
           </p>
-          <div className="relative overflow-hidden">
-            <div className="flex animate-marquee">
-              {[...skills, ...skills].map((skill, idx) => (
-                <div key={idx} className="flex-shrink-0 px-8 py-4">
-                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
-                    {skill}
-                  </span>
-                </div>
+          <div className="marquee-mask relative overflow-hidden">
+            <ul className="animate-marquee flex w-max" aria-label="Technologies">
+              {[...marqueeSkills, ...marqueeSkills].map((skill, idx) => (
+                <li
+                  key={idx}
+                  aria-hidden={idx >= marqueeSkills.length ? "true" : undefined}
+                  className="flex-shrink-0 px-6 py-3 text-lg font-semibold text-muted-foreground/70 md:px-8 md:text-xl"
+                >
+                  {skill}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>
 
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
+      <a
+        href="#about"
+        className="animate-fade-in animation-delay-800 absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-primary md:flex"
+        aria-label="Scroll to About section"
       >
-        <a
-          href="#about"
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
-        >
-          <span className="text-xs uppercase tracking-wider">Scroll</span>
-          <ChevronDown className="w-6 h-6 animate-bounce" />
-        </a>
-      </div>
+        <span className="text-xs uppercase tracking-wider">Scroll</span>
+        <ChevronDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
+      </a>
     </section>
   );
 };

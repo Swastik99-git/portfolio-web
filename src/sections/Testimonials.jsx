@@ -1,135 +1,93 @@
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useState } from "react";
+import { SectionHeader } from "@/components/SectionHeader";
 
+// Stock photos removed: avatars are initials, so nothing implies a real face that isn't theirs.
 const testimonials = [
   {
     quote:
       "Swastik quickly picked up the MERN stack during his internship and delivered a working Society Feedback System with good UI and API structure.",
     author: "Internship Mentor",
     role: "Parnasoft Technology Pvt. Ltd.",
-    avatar:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   },
   {
     quote:
       "He is consistent in building projects and understands React fundamentals well. Shows strong willingness to learn and improve.",
     author: "Project Teammate",
     role: "College Project Team",
-    avatar:
-      "https://plus.unsplash.com/premium_photo-1682285866540-8c88b599387c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   },
 ];
 
+const initials = (name) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2);
+
 export const Testimonials = () => {
   const [activeIdx, setActiveIdx] = useState(0);
+  const t = testimonials[activeIdx];
+  const go = (d) => setActiveIdx((prev) => (prev + d + testimonials.length) % testimonials.length);
 
-  const next = () => {
-    setActiveIdx((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const previous = () => {
-    setActiveIdx(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    );
-  };
   return (
-    <section id="testimonials" className="py-32 relative overflow-hidden">
-      <div
-        className="absolute top-1/2 left-1/2
-       w-[800px] h-[800px] bg-primary/5
-        rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
-      />
-      <div
-        className="container mx-auto 
-      px-6 relative z-10"
-      >
-        {/* Section Header */}
-        <div
-          className="text-center max-w-3xl 
-        mx-auto mb-16"
-        >
-          <span
-            className="text-secondary-foreground 
-          text-sm font-medium tracking-wider 
-          uppercase animate-fade-in"
-          >
-            What People Say
-          </span>
-          <h2
-            className="text-4xl md:text-5xl 
-          font-bold mt-4 mb-6 animate-fade-in 
-          animation-delay-100 text-secondary-foreground"
-          >
-            Kind words from{" "}
-            <span
-              className="font-serif italic 
-            font-normal text-white"
+    <section id="testimonials" className="relative scroll-mt-20 py-24 md:py-28" aria-labelledby="testimonials-title">
+      <div className="container relative z-10 mx-auto px-6">
+        <SectionHeader id="testimonials-title" eyebrow="Feedback" title="What people" accent="have said." />
+
+        <div data-reveal className="mx-auto max-w-3xl">
+          <figure className="glass glow-border relative rounded-3xl p-8 md:p-12" aria-live="polite">
+            <div className="absolute -top-5 left-8 flex h-11 w-11 items-center justify-center rounded-full bg-primary">
+              <Quote className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
+            </div>
+            <blockquote className="pt-2 text-lg font-medium leading-relaxed md:text-2xl">
+              &ldquo;{t.quote}&rdquo;
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-4">
+              <span
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 font-semibold text-primary ring-2 ring-primary/20"
+                aria-hidden="true"
+              >
+                {initials(t.author)}
+              </span>
+              <span>
+                <span className="block font-semibold">{t.author}</span>
+                <span className="block text-sm text-muted-foreground">{t.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous testimonial"
+              className="glass rounded-full p-3 transition-all hover:bg-primary/10 hover:text-primary"
             >
-              amazing people.
-            </span>
-          </h2>
-        </div>
-
-        {/* Testimonial Carousel */}
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Main Testimonial */}
-            <div className="glass p-8 rounded-3xl md:p-12 glow-border animate-fade-in animation-delay-200">
-              <div className="absolute -top-4 left-8 w-12 h-12 rounded-full bg-primary flex items-center justify-center">
-                <Quote className="w-6 h-6 text-primary-foreground" />
-              </div>
-
-              <blockquote className="text-xl md:text-2xl font-medium leading-relaxed mb-8 pt-4">
-                "{testimonials[activeIdx].quote}"
-              </blockquote>
-
-              <div className="flex items-center gap-4">
-                <img
-                  src={testimonials[activeIdx].avatar}
-                  alt={testimonials[activeIdx].author}
-                  className="w-14 h-14 rounded-full object-cover ring-2 ring-primary/20"
+              <ChevronLeft aria-hidden="true" />
+            </button>
+            <div className="flex gap-2">
+              {testimonials.map((item, idx) => (
+                <button
+                  key={item.author}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  aria-label={`Show testimonial ${idx + 1}`}
+                  aria-current={idx === activeIdx ? "true" : undefined}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === activeIdx ? "w-8 bg-primary" : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/60"
+                  }`}
                 />
-                <div>
-                  <div className="font-semibold">
-                    {testimonials[activeIdx].author}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    {testimonials[activeIdx].role}
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
-
-            {/* Testimonials Navigation */}
-            <div className="flex items-center justify-center gap-4 mt-8">
-              <button
-                className="p-3 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
-                onClick={previous}
-              >
-                <ChevronLeft />
-              </button>
-
-              <div className="flex gap-2">
-                {testimonials.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      idx === activeIdx
-                        ? "w-8 bg-primary"
-                        : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={next}
-                className="p-3 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
-              >
-                <ChevronRight />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next testimonial"
+              className="glass rounded-full p-3 transition-all hover:bg-primary/10 hover:text-primary"
+            >
+              <ChevronRight aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

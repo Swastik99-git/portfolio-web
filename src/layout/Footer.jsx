@@ -1,61 +1,52 @@
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
-
-const socialLinks = [
-  { icon: Github, href: "https://github.com/Swastik99-git", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/swastik-biswal-b691592a6", label: "LinkedIn" },
-  { icon: Twitter, href: "https://x.com/Swastik_90", label: "Twitter" },
-];
-
-const footerLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
+import { SocialIcon } from "@/components/SocialIcon";
+import { navLinks, profile, socials } from "@/data/profile";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-12 border-t border-border">
+    <footer className="border-t border-border py-12">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* Logo & Copyright */}
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
           <div className="text-center md:text-left">
-            <a href="#" className="text-xl font-bold tracking-tight">
-              SB<span className="text-primary">.</span>
+            <a href="#top" className="text-xl font-bold tracking-tight">
+              SB<span className="text-primary">.</span><span className="sr-only"> back to top</span>
             </a>
-            <p className="text-sm text-muted-foreground mt-2">
-              © {currentYear} Swastik Biswal. All rights reserved.
+            <p className="mt-2 text-sm text-muted-foreground">
+              © {currentYear} {profile.name} · Built with React, Vite &amp; Tailwind CSS
             </p>
           </div>
 
-          {/* Links */}
-          <nav className="flex flex-wrap justify-center gap-6">
-            {footerLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {[...navLinks, { id: "contact", label: "Contact" }].map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
-              >
-                <social.icon className="w-5 h-5" />
-              </a>
+          <ul className="flex items-center gap-3">
+            {socials.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.label} (opens in a new tab)`}
+                  className="glass block rounded-full p-2 transition-all hover:bg-primary/10 hover:text-primary"
+                >
+                  <SocialIcon id={s.id} />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </footer>

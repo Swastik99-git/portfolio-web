@@ -1,106 +1,104 @@
 import { Button } from "@/components/Button";
+import { navLinks } from "@/data/profile";
+import { useActiveSection } from "@/hooks/useReveal";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#testimonials", label: "Testimonials" },
-];
+const sectionIds = [...navLinks.map((l) => l.id), "contact"];
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [active, setActive] = useState("");
+
+  useActiveSection(sectionIds, setActive);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMobileMenuOpen]);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 transition-all duration-500 ${isScrolled ? "glass-strong py-3" : "bg-transparent py-5"} z-50`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        isScrolled || isMobileMenuOpen ? "glass-strong py-3" : "bg-transparent py-5"
+      }`}
     >
-      <nav className="container mx-auto px-6 flex items-center justify-between">
+      <nav className="container mx-auto flex items-center justify-between px-6" aria-label="Main">
         <a
-          href="#"
-          className="text-2xl font-bold tracking-tight hover:text-primary transition-colors duration-300"
+          href="#top"
+          className="text-2xl font-bold tracking-tight transition-colors duration-300 hover:text-primary"
         >
-          SB<span className="text-primary text-2xl">.</span>
+          SB<span className="text-primary">.</span><span className="sr-only"> Swastik Biswal, back to top</span>
         </a>
 
-        {/* desktop nav links */}
-
-        <div className="hidden md:flex items-center gap-1">
-          <div className="glass rounded-full px-2 py-1 flex items-center gap-1">
-            {navLinks.map((link, index) => (
+        <ul className="glass hidden items-center gap-1 rounded-full px-2 py-1 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.id}>
               <a
-                href={link.href}
-                key={index}
-                className="px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
+                href={`#${link.id}`}
+                aria-current={active === link.id ? "true" : undefined}
+                className={`block rounded-full px-3 py-2 text-sm font-medium transition-colors lg:px-4 ${
+                  active === link.id
+                    ? "bg-primary/15 text-primary"
+                    : "text-muted-foreground hover:bg-surface hover:text-foreground"
+                }`}
               >
                 {link.label}
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
 
-        {/* CTA button */}
         <div className="hidden md:block">
-          <Button
-            size="sm"
-            onClick={() =>
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
+          <Button size="sm" href="#contact">
             Contact me
           </Button>
         </div>
 
-        {/* Mobile Menu Button  */}
-
         <button
-          className="md:hidden p-2 text-foreground cursor-pointer"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          type="button"
+          className="rounded-lg p-2 text-foreground md:hidden"
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
-      {/* Mobile Menu */}
-
       {isMobileMenuOpen && (
-        <div className="md:hidden glass-strong animate-fade-in rounded-lg mt-2 mx-4">
-          <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-            {navLinks.map((link, index) => (
-              <a
-                href={link.href}
-                key={index}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg text-muted-foreground hover:text-foreground py-2 "
-              >
-                {link.label}
-              </a>
+        <div id="mobile-menu" className="animate-fade-in mx-4 mt-3 rounded-2xl border border-border bg-card shadow-2xl shadow-black/50 md:hidden">
+          <ul className="flex flex-col gap-1 px-2 py-4">
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`block rounded-xl px-4 py-3 text-lg ${
+                    active === link.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
-            <Button
-              onClick={() => {
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" });
-                setIsMobileMenuOpen(false);
-              }}
-            >
-              Contact me
-            </Button>
-          </div>
+            <li className="px-2 pt-3">
+              <Button href="#contact" className="w-full" onClick={() => setIsMobileMenuOpen(false)}>
+                Contact me
+              </Button>
+            </li>
+          </ul>
         </div>
       )}
     </header>

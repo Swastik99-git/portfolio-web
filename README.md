@@ -1,166 +1,98 @@
-# 💼 Swastik Biswal - Portfolio Website
+# Swastik Biswal — Portfolio
 
-A modern, responsive, and developer-focused portfolio showcasing my projects, technical skills, experience, and journey as a Full-Stack Developer.
+**Full Stack Developer | Exploring AI & Generative AI**
 
-🌐 **Live Demo:** https://portfolio-swastik-six.vercel.app/
+My personal portfolio: projects, skills, my roadmap from MERN to AI-enabled full stack, experience and contact.
 
-📂 **Source Code:** https://github.com/Swastik99-git/portfolio-web
-
----
-
-## ✨ Features
-
-- 🚀 Modern & Responsive Design
-- 🌙 Dark Theme UI
-- ⚡ Smooth Page Animations
-- 👨‍💻 About Me Section
-- 🛠️ Skills Showcase
-- 📂 Featured Projects
-- 💼 Experience Timeline
-- 📄 Resume Download
-- 📱 Fully Responsive
-- 📬 Contact Section
+🌐 **Live:** https://portfolio-swastik-six.vercel.app/
+📂 **Source:** https://github.com/Swastik99-git/portfolio-web
 
 ---
 
-## 🛠️ Tech Stack
+## Sections
 
-### Frontend
+- **Hero:** who I am, what I'm looking for, CV download, socials
+- **About:** my journey, education and certifications
+- **Skills:** grouped honestly: *built & deployed with*, *working knowledge*, *Generative AI (hands-on)*, *learning next*
+- **Projects:** featured case studies (problem → what I built → engineering highlight → result) plus the full collection, filterable by **AI & GenAI / Full Stack / Frontend**
+- **AI Journey:** where I am on my 10-phase, project-based AI roadmap
+- **Experience & education** timeline
+- **Contact:** EmailJS form, contact details, résumé
 
-- React
-- JavaScript
-- Vite
-- Tailwind CSS
+## Featured projects
 
-### Icons
+| Project | What it is | Stack |
+|---|---|---|
+| [InboxIQ](https://inboxiq-beta.vercel.app) | AI triage for a job-search inbox: validated JSON output, prompt versions measured with an eval set, 128 tests + eval gate in CI | React, Express, MongoDB, Zod, Groq/Ollama, Vitest |
+| [Pocket Assistant](https://github.com/Swastik99-git/pocket-assistant) | Streaming AI chat with memory, personas and a token/cost meter; 30 tests | React, Express, MongoDB, SSE, Zod, Vitest |
+| [Chatty](https://github.com/Swastik99-git/fullstack-chat-app) | Real-time MERN chat with online status and image sharing | React, Node, MongoDB, Socket.IO, JWT, Cloudinary |
+| [Village Cricket](https://github.com/Swastik99-git/village-cricket) | Match and player management for a local club, with Row Level Security | React, TypeScript, Supabase, PostgreSQL |
 
-- Lucide React
+More: FindYourPlace, CineSearch, Marvel Verse, VANTA Motorcycles.
 
-### Tools
+## Tech stack
 
-- Git
-- GitHub
+React 19 · Vite 7 · Tailwind CSS v4 · lucide-react · EmailJS · self-hosted fonts (Inter, Playfair Display via Fontsource). Deployed on Vercel.
 
-### Deployment
+## Performance, accessibility & SEO
 
-- Vercel
+- Images served as WebP at display size (≈2.8 MB → ≈0.2 MB), lazy-loaded below the fold, with width/height set (no layout shift)
+- Scroll-reveal animations with `IntersectionObserver`; all motion respects `prefers-reduced-motion`
+- EmailJS loaded only when the form is submitted
+- Semantic landmarks, labelled form fields, `aria-label`s on icon links, skip link, visible focus styles
+- Meta description, Open Graph/Twitter cards, JSON-LD `Person`, canonical URL, `robots.txt`, `sitemap.xml`
 
----
+## Editing content
 
-## 📂 Featured Projects
+All content lives in **`src/data/`**, so updating the site rarely needs component changes:
 
-### 💬 Chatty
+| File | Contains |
+|---|---|
+| `profile.js` | Name, title, contact details, social links, nav links |
+| `projects.js` | Every project (featured flag, categories, case-study fields, links, image) |
+| `skills.js` | Skill groups and the hero marquee |
+| `journey.js` | AI roadmap phases and their status |
+| `experience.js` | Timeline entries and certifications |
 
-A real-time chat application built using the MERN Stack with authentication and Socket.IO for instant messaging.
+Project screenshots go in `public/projects/` (WebP, about 960 px wide).
 
-**Tech Stack:** React, Node.js, Express.js, MongoDB, Socket.IO
-
----
-
-### 🌍 FindYourPlace
-
-A modern travel discovery platform where users can explore destinations, create accounts, save favourite places, and manage travel memories using Supabase Authentication and PostgreSQL.
-
-**Tech Stack:** React, Supabase, PostgreSQL, Tailwind CSS
-
----
-
-### 🎬 CineSearch
-
-A responsive movie discovery application that integrates the TMDB API to search movies, browse trending content, and explore detailed movie information.
-
-**Tech Stack:** React, JavaScript, TMDB API, Tailwind CSS
-
----
-
-### 🦸 Marvel Verse
-
-An interactive Marvel Universe platform where users can explore heroes and villains, discover their powers, origins, abilities, and detailed character profiles through a modern and responsive user interface.
-
-**Tech Stack:** React, JavaScript, Vite, Tailwind CSS, Supabase
-
----
-
-## 📁 Folder Structure
+## Folder structure
 
 ```text
-portfolio-web/
-├── public/
-│   ├── projects/
-│   ├── hero-bg.jpg
-│   ├── profile_portfolio.jpeg
-│   ├── profile_swastik.jpeg
-│   ├── profile-photo.jpg
-│   └── resume.pdf
-│
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── layout/
-│   ├── sections/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│
-├── .env
-├── .gitignore
-├── eslint.config.js
-├── index.html
-├── package.json
-├── package-lock.json
-└── README.md
+├── public/            # favicon, OG image, résumé, robots.txt, sitemap.xml, images
+│   └── projects/      # project screenshots (.webp)
+└── src/
+    ├── components/    # Button, AnimatedBorderButton, ProjectCard, SectionHeader, SocialIcon
+    ├── data/          # all site content
+    ├── hooks/         # useReveal (scroll animations), useActiveSection (nav highlight)
+    ├── layout/        # Navbar, Footer
+    ├── sections/      # Hero, About, Skills, Projects, Journey, Experience, Testimonials, Contact
+    ├── App.jsx
+    ├── main.jsx
+    └── index.css      # theme tokens and global styles
 ```
 
----
-
-## ⚙️ Installation
-
-Clone the repository
+## Run locally
 
 ```bash
 git clone https://github.com/Swastik99-git/portfolio-web.git
-```
-
-Go to the project directory
-
-```bash
 cd portfolio-web
-```
-
-Install dependencies
-
-```bash
 npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build in dist/
+npm run lint
 ```
 
-Run the development server
+The contact form needs EmailJS keys in a `.env` file (not committed):
 
-```bash
-npm run dev
+```env
+VITE_EMAILJS_SERVICE_ID=...
+VITE_EMAILJS_TEMPLATE_ID=...
+VITE_EMAILJS_PUBLIC_KEY=...
 ```
 
-Build for production
+## Connect
 
-```bash
-npm run build
-```
-
----
-
-## 🤝 Connect With Me
-
-- 💻 GitHub: https://github.com/Swastik99-git
-- 💼 LinkedIn: https://www.linkedin.com/in/swastik-biswal-b691592a6
-
----
-
-## ⭐ Support
-
-If you like this project, please consider giving it a ⭐ on GitHub.
-
-
----
-
-# 👨‍💻 Developed by Swastik Biswal
-
-Building modern, responsive, and user-friendly web applications with React, JavaScript, and modern web technologies.
+- GitHub: https://github.com/Swastik99-git
+- LinkedIn: https://www.linkedin.com/in/swastik-biswal-b691592a6/
+- Dev.to: https://dev.to/swastikbiswal
