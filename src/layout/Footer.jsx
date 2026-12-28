@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import { SocialIcon } from "@/components/SocialIcon";
 import { navLinks, profile, socials } from "@/data/profile";
 
@@ -9,8 +10,9 @@ export const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
           <div className="text-center md:text-left">
-            <a href="#top" className="text-xl font-bold tracking-tight">
-              SB<span className="text-primary">.</span><span className="sr-only"> back to top</span>
+            <a href="#top" className="inline-block text-foreground transition-colors duration-300 hover:text-primary">
+              <Logo withName className="h-24 w-auto" />
+              <span className="sr-only">Swastik Biswal, back to top</span>
             </a>
             <p className="mt-2 text-sm text-muted-foreground">
               © {currentYear} {profile.name} · Built with React, Vite &amp; Tailwind CSS

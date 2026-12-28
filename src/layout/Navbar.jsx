@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { Logo } from "@/components/Logo";
 import { navLinks } from "@/data/profile";
 import { useActiveSection } from "@/hooks/useReveal";
 import { Menu, X } from "lucide-react";
@@ -36,9 +37,10 @@ const Navbar = () => {
       <nav className="container mx-auto flex items-center justify-between px-6" aria-label="Main">
         <a
           href="#top"
-          className="text-2xl font-bold tracking-tight transition-colors duration-300 hover:text-primary"
+          className="text-foreground transition-colors duration-300 hover:text-primary"
         >
-          SB<span className="text-primary">.</span><span className="sr-only"> Swastik Biswal, back to top</span>
+          <Logo className="h-10 w-auto md:h-11" />
+          <span className="sr-only">Swastik Biswal, back to top</span>
         </a>
 
         <ul className="glass hidden items-center gap-1 rounded-full px-2 py-1 md:flex">

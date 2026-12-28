@@ -65,7 +65,7 @@ const Contact = () => {
           in Ahmedabad, hybrid or remote. Send a message and I&apos;ll get back to you soon.
         </SectionHeader>
 
-        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           <div data-reveal className="glass rounded-3xl border border-primary/30 p-6 sm:p-8">
             <form className="space-y-5" onSubmit={handleSubmit} noValidate={false}>
               <div>
@@ -161,14 +161,14 @@ const Contact = () => {
                     <a
                       href={item.href}
                       {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-surface"
+                      className="group flex items-center gap-3 rounded-xl py-3 sm:gap-4 sm:px-3 transition-colors hover:bg-surface"
                     >
-                      <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-colors sm:h-12 sm:w-12 group-hover:bg-primary/20">
                         <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm text-muted-foreground">{item.label}</span>
-                        <span className="block break-words font-medium">{item.value}</span>
+                        <span className="block text-sm font-medium wrap-anywhere sm:text-base">{item.value}</span>
                       </span>
                     </a>
                   </li>

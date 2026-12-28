@@ -1,6 +1,5 @@
 export const profile = {
   name: "Swastik Biswal",
-  initials: "SB",
   title: "Full Stack Developer | Exploring AI & Generative AI",
   location: "Ahmedabad, India",
   email: "swastikbiswal.work@gmail.com",
